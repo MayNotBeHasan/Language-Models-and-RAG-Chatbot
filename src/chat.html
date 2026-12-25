@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Northstar Policy Chat</title>
+<style>
+body{font:16px system-ui,sans-serif;background:#f2f5f8;color:#172638;margin:0}
+main{max-width:780px;margin:32px auto;background:white;padding:24px;border-radius:14px}
+h1{margin-top:0;color:#164e63}label,small{color:#475569}
+#messages{min-height:230px;max-height:55vh;overflow:auto;padding:8px 0}
+.message{padding:12px 15px;margin:10px 0;border-radius:10px;background:#e8f2f5;white-space:pre-wrap}
+.user{background:#edf0f5;margin-left:12%}.source{display:block;margin-top:8px;color:#155e75}
+form{display:flex;gap:8px}input{flex:1;min-width:0;padding:10px;border:1px solid #94a3b8;border-radius:6px}
+button,select{padding:9px;border-radius:6px;border:1px solid #94a3b8}
+button{background:#155e75;color:white;cursor:pointer}header{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+</style>
+<main>
+<h1>Northstar Policy Chat</h1>
+<small>Fictional company policy library · Local single-user session</small>
+<header><label for="memory">Memory</label>
+<select id="memory"><option value="window">Last two turns</option>
+<option value="buffer">Full buffer</option><option value="summary">Summary</option></select>
+<button id="reset">Reset chat</button></header>
+<div id="messages" aria-live="polite"></div>
+<form id="form"><input id="question" placeholder="Ask a policy question" required>
+<button id="send">Send</button></form>
+</main>
+<script>
+const messages=document.querySelector('#messages'), form=document.querySelector('#form'),
+      input=document.querySelector('#question'), memory=document.querySelector('#memory');
+function add(text,kind){const el=document.createElement('div');el.className='message '+kind;
+  el.textContent=text;messages.append(el);messages.scrollTop=messages.scrollHeight;return el}
+async function reset(){
+  await fetch('/api/reset',{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({mode:memory.value})});messages.replaceChildren()
+}
+document.querySelector('#reset').onclick=reset;memory.onchange=reset;
+form.onsubmit=async e=>{
+  e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';add(q,'user');
+  const button=document.querySelector('#send');button.disabled=true;
+  try{
+    const response=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({question:q})});
+    const data=await response.json();const el=add(data.answer||data.error||'No answer','assistant');
+    for(const s of data.sources||[]){const a=document.createElement('a');a.className='source';
+      a.href='/pdf/'+encodeURIComponent(s.id);a.target='_blank';a.textContent=s.id+' — '+s.title+' (page '+s.page+')';el.append(a)}
+  }catch(e){add('Unable to contact the local app.','assistant')}
+  finally{button.disabled=false;input.focus()}
+};
+</script>
+</html>

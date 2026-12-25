@@ -1,0 +1,95 @@
+[
+  {
+    "question": "How many annual leave days do full-time staff receive?",
+    "expected_source": "NS-001",
+    "actual_source": "NS-001",
+    "pass": true,
+    "answer": "Full-time staff receive 24 days of annual leave per calendar year. [NS-001, p. 1]",
+    "sources": [
+      {
+        "id": "NS-001",
+        "title": "Annual leave",
+        "page": 1,
+        "file": "NS-001.pdf",
+        "excerpt": "Full-time staff receive 24 days of annual leave per calendar year.",
+        "score": 0.894
+      }
+    ]
+  },
+  {
+    "question": "What is the nightly hotel allowance for domestic trips?",
+    "expected_source": "NS-015",
+    "actual_source": "NS-015",
+    "pass": true,
+    "answer": "The nightly hotel allowance is 140 dollars for domestic trips. [NS-015, p. 1]",
+    "sources": [
+      {
+        "id": "NS-015",
+        "title": "Hotel allowance",
+        "page": 1,
+        "file": "NS-015.pdf",
+        "excerpt": "The nightly hotel allowance is 140 dollars for domestic trips.",
+        "score": 0.861
+      }
+    ]
+  },
+  {
+    "question": "When are approved expenses paid?",
+    "expected_source": "NS-032",
+    "actual_source": "NS-032",
+    "pass": true,
+    "answer": "Approved expenses are paid on the 15th of each month. [NS-032, p. 1]",
+    "sources": [
+      {
+        "id": "NS-032",
+        "title": "Expense payment",
+        "page": 1,
+        "file": "NS-032.pdf",
+        "excerpt": "Approved expenses are paid on the 15th of each month.",
+        "score": 0.853
+      }
+    ]
+  },
+  {
+    "question": "How long is the new starter mentor program?",
+    "expected_source": "NS-026",
+    "actual_source": "NS-026",
+    "pass": true,
+    "answer": "Each new starter is paired with a mentor for eight weeks. [NS-026, p. 1]",
+    "sources": [
+      {
+        "id": "NS-026",
+        "title": "Mentor program",
+        "page": 1,
+        "file": "NS-026.pdf",
+        "excerpt": "Each new starter is paired with a mentor for eight weeks.",
+        "score": 0.802
+      }
+    ]
+  },
+  {
+    "question": "When does the support team escalate unresolved customer issues?",
+    "expected_source": "NS-040",
+    "actual_source": "NS-040",
+    "pass": true,
+    "answer": "Unresolved customer issues move to the support lead after two business days. [NS-040, p. 1]",
+    "sources": [
+      {
+        "id": "NS-040",
+        "title": "Support escalation",
+        "page": 1,
+        "file": "NS-040.pdf",
+        "excerpt": "Unresolved customer issues move to the support lead after two business days.",
+        "score": 0.726
+      }
+    ]
+  },
+  {
+    "question": "What is the capital of France?",
+    "expected_source": null,
+    "actual_source": null,
+    "pass": true,
+    "answer": "I could not find enough evidence in the policy documents.",
+    "sources": []
+  }
+]

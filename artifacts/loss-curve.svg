@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="300" viewBox="0 0 620 300">
+<rect width="620" height="300" fill="white"/>
+<path d="M55 40 V245 H555" fill="none" stroke="#64748b"/>
+<polyline points="55.0,71.7 86.2,197.2 117.5,225.2 148.8,231.1 180.0,233.1 211.2,234.1 242.5,234.8 273.8,235.3 305.0,235.5 336.2,235.8 367.5,236.1 398.8,236.2 430.0,236.4 461.2,236.4 492.5,236.3 523.8,236.4 555.0,236.5" fill="none" stroke="#087e8b" stroke-width="3"/>
+<polyline points="55.0,74.1 86.2,198.5 117.5,224.8 148.8,230.2 180.0,231.8 211.2,233.1 242.5,233.5 273.8,233.8 305.0,233.5 336.2,233.7 367.5,233.5 398.8,233.8 430.0,234.1 461.2,234.2 492.5,233.9 523.8,233.6 555.0,234.2" fill="none" stroke="#c2410c" stroke-width="3"/>
+<g font-family="Arial" font-size="13" fill="#334155">
+<text x="55" y="25">Cross-entropy loss</text><text x="55" y="264">0</text>
+<text x="530" y="264">800</text><text x="270" y="286">Training step</text>
+<text x="6" y="50">4.91</text><text x="6" y="245">2.25</text>
+<text x="375" y="23" fill="#087e8b">Train</text><text x="440" y="23" fill="#c2410c">Validation</text>
+</g></svg>
